@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>開運神社｜運命のおみくじ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700;900&display=swap');
+
+:root {
+  --red:#8d2528;
+  --gold:#c5a45e;
+  --cream:#f8f1df;
+  --dark:#30251e;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:#211c19;
+  color:var(--cream);
+  font-family:'Noto Serif JP',serif;
+}
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+header {
+  text-align:center;
+  padding:28px 12px;
+  background:linear-gradient(135deg,#551b20,#a13b32);
+  border-bottom:2px solid var(--gold);
+}
+.logo {font-size:13px;letter-spacing:6px;color:#e7d39c}
+header h1 {font-size:30px;margin:8px 0}
+header p {font-size:12px;color:#e8d9c2}
+nav {
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  padding:15px 8px;
+  background:#30241f;
+}
+nav button {
+  background:transparent;
+  color:#e6d5ae;
+  border:1px solid #a88c5a;
+  padding:9px 16px;
+  border-radius:20px;
+  font-size:13px;
+}
+nav button.active,nav button:hover {
+  background:var(--gold);
+  color:#271c17;
+}
+main {
+  max-width:760px;
+  margin:auto;
+  padding:25px 16px 55px;
+}
+.panel {display:none}
+.panel.active {display:block}
+.intro {text-align:center;margin:15px 0 25px}
+.intro h2 {font-size:23px;color:#e8cc8a}
+.intro p {font-size:13px;color:#c7bba6;line-height:2}
+.shrine {
+  text-align:center;
+  font-size:66px;
+  margin:15px 0;
+  filter:drop-shadow(0 5px 10px #000);
+}
+.date {
+  text-align:center;
+  color:#d6bd81;
+  font-size:13px;
+  margin:15px;
+}
+.box-area {
+  display:flex;
+  justify-content:center;
+  margin:30px 0;
+}
+.omikuji-box {
+  width:170px;
+  height:190px;
+  background:linear-gradient(120deg,#8e2529,#4f1018);
+  border:4px solid #c7a25a;
+  border-radius:12px 12px 24px 24px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:68px;
+  box-shadow:0 15px 25px #0008,inset 0 0 20px #0005;
+  position:relative;
+}
+.omikuji-box:after {
+  content:"開運神社";
+  position:absolute;
+  bottom:18px;
+  font-size:14px;
+  color:#f0dba1;
+  letter-spacing:4px;
+}
+.shake {animation:shake .7s ease-in-out}
+@keyframes shake {
+  0%,100%{transform:rotate(0)}
+  20%{transform:rotate(-12deg)}
+  40%{transform:rotate(12deg)}
+  60%{transform:rotate(-10deg)}
+  80%{transform:rotate(8deg)}
+}
+.primary {
+  display:block;
+  margin:20px auto;
+  width:min(100%,290px);
+  background:linear-gradient(120deg,#c7a45e,#e4ca86);
+  color:#3b2518;
+  border:0;
+  padding:16px;
+  border-radius:40px;
+  font-weight:bold;
+  box-shadow:0 5px 15px #0006;
+}
+.primary:disabled {opacity:.5}
+.secondary {
+  background:#514035;
+  border:1px solid #a98c5b;
+  color:#f4e5c6;
+  padding:10px 18px;
+  border-radius:20px;
+  margin:5px;
+}
+.result-card {
+  background:var(--cream);
+  color:var(--dark);
+  padding:24px 20px;
+  border:5px double var(--gold);
+  border-radius:5px;
+  text-align:center;
+  margin:25px auto;
+  animation:appear .8s ease;
+}
+@keyframes appear {
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.result-label {font-size:13px;letter-spacing:5px}
+.result-name {
+  font-size:65px;
+  color:var(--red);
+  font-weight:900;
+  margin:12px;
+  writing-mode:vertical-rl;
+  display:inline-block;
+}
+.poem {
+  font-size:15px;
+  line-height:2.2;
+  border-top:1px solid #bba67a;
+  border-bottom:1px solid #bba67a;
+  padding:15px 5px;
+  margin:15px 0;
+}
+.overall {
+  font-size:19px;
+  font-weight:bold;
+  color:var(--red);
+}
+.detail-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:18px;
+  text-align:left;
+}
+.detail {
+  background:#eee4cf;
+  padding:12px;
+  border-radius:5px;
+}
+.detail b {font-size:13px;color:#78412e}
+.detail p {font-size:12px;line-height:1.8;margin:5px 0}
+.stars {color:#bd8730;letter-spacing:2px}
+.section-title {
+  color:#e4c77f;
+  border-bottom:1px solid #8b7048;
+  padding-bottom:10px;
+  margin-top:25px;
+}
+.history-item {
+  background:#382b24;
+  border:1px solid #786044;
+  padding:14px;
+  margin:10px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  border-radius:6px;
+}
+.history-item strong {font-size:22px;color:#e5c77e}
+.history-item small {color:#b9aa92}
+.empty {text-align:center;color:#b9aa92;padding:35px}
+.form-area {
+  background:#382b24;
+  padding:20px;
+  border:1px solid #806744;
+  border-radius:8px;
+}
+input,textarea {
+  width:100%;
+  background:#f8f1df;
+  border:1px solid #b9a16f;
+  padding:12px;
+  color:#30251e;
+  border-radius:4px;
+  margin:8px 0 15px;
+}
+textarea {min-height:100px;resize:vertical}
+.ema {
+  background:#f6e9cb;
+  color:#6e2a27;
+  border:5px double #b48a4c;
+  padding:25px;
+  margin:15px 0;
+  text-align:center;
+}
+.ema h3 {letter-spacing:6px}
+.ema p {line-height:2;overflow-wrap:anywhere}
+footer {
+  text-align:center;
+  padding:25px;
+  color:#b3a38b;
+  font-size:11px;
+  border-top:1px solid #554337;
+}
+.hidden {display:none!important}
+@media(max-width:450px) {
+  header h1{font-size:25px}
+  .detail-grid{grid-template-columns:1fr 1fr}
+  .result-name{font-size:55px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">JAPANESE FORTUNE SHRINE</div>
+  <h1>⛩ 開運神社 ⛩</h1>
+  <p>あなたの未来に、小さな幸運を。</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showPanel('home',this)">おみくじ</button>
+  <button onclick="showPanel('history',this)">履歴</button>
+  <button onclick="showPanel('ema',this)">絵馬</button>
+</nav>
+
+<main>
+<section id="home" class="panel active">
+  <div class="intro">
+    <h2>今日の運命を占おう</h2>
+    <p>心を落ち着かせ、願いを込めて。<br>おみくじを引いてみましょう。</p>
+  </div>
+
+  <div class="shrine">⛩️</div>
+  <div class="date" id="today"></div>
+
+  <div class="box-area">
+    <div class="omikuji-box" id="box">🎋</div>
+  </div>
+
+  <button class="primary" id="drawBtn" onclick="draw()">おみくじを引く</button>
+
+  <div id="resultArea" class="hidden">
+    <div class="result-card" id="resultCard">
+      <div class="result-label">開運神社 御神籤</div>
+      <div class="result-name" id="fortuneName"></div>
+      <div class="overall" id="overall"></div>
+      <div class="poem" id="poem"></div>
+      <div class="detail-grid" id="details"></div>
+      <p id="advice" style="font-size:13px;line-height:2;margin-top:20px"></p>
+    </div>
+    <button class="secondary" onclick="shareResult()">結果を共有する</button>
+    <button class="secondary" onclick="draw()">もう一度引く</button>
+  </div>
+</section>
+
+<section id="history" class="panel">
+  <h2 class="section-title">📜 おみくじ履歴</h2>
+  <p style="font-size:13px;color:#c7bba6">これまでに引いたおみくじを確認できます。</p>
+  <div id="historyList"></div>
+  <button class="secondary" onclick="clearHistory()">履歴を消去する</button>
+</section>
+
+<section id="ema" class="panel">
+  <h2 class="section-title">🎋 願いを絵馬に込めよう</h2>
+  <p style="font-size:13px;color:#c7bba6;line-height:2">
+    あなたの願い事を書いて、心に刻みましょう。
+  </p>
+  <div class="form-area">
+    <label>お名前（ニックネームでもOK）</label>
+    <input id="emaName" maxlength="20" placeholder="名前を入力">
+    <label>願い事</label>
+    <textarea id="wish" maxlength="150" placeholder="あなたの願い事を書いてください"></textarea>
+    <button class="primary" onclick="createEma()">絵馬を奉納する</button>
+  </div>
+  <div id="emaResult" class="hidden">
+    <div class="ema">
+      <h3>奉 納</h3>
+      <p id="emaText"></p>
+      <p id="emaAuthor"></p>
+      <div>⛩ 開運神社 ⛩</div>
+    </div>
+    <button class="secondary" onclick="shareEma()">絵馬を共有する</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  © 開運神社｜今日もあなたに幸運が訪れますように
+</footer>
+
+<script>
+const fortunes = [
+{
+ name:"大吉",weight:5,score:5,
+ poem:"春風に 花咲く道を 歩むよう",
+ advice:"何事にも積極的に挑戦しましょう。思いがけない幸運が訪れるかもしれません。",
+ items:[
+ ["総合運",5,"すべてが順調に進みそう。"],
+ ["恋愛運",5,"素敵な出会いに期待。"],
+ ["勉強運",5,"努力が大きな成果に。"],
+ ["金運",5,"思わぬ収入の予感。"],
+ ["健康運",4,"元気に過ごせる一日。"],
+ ["旅行運",5,"出かけることで幸運が。"]
+ ]
+},
+{
+ name:"中吉",weight:15,score:4,
+ poem:"ゆっくりと 登る山にも 花は咲く",
+ advice:"焦らず努力を続ければ、よい結果につながります。",
+ items:[
+ ["総合運",4,"安定した運勢。"],
+ ["恋愛運",4,"素直な気持ちが大切。"],
+ ["勉強運",5,"集中力が高まりそう。"],
+ ["金運",3,"計画的な使い方を。"],
+ ["健康運",4,"規則正しい生活を。"],
+ ["旅行運",4,"楽しい時間を過ごせそう。"]
+ ]
+},
+{
+ name:"小吉",weight:20,score:3,
+ poem:"小さき芽 やがて大樹と なる日まで",
+ advice:"小さな積み重ねを大切に。今は成長の途中です。",
+ items:[
+ ["総合運",3,"少しずつ上向き。"],
+ ["恋愛運",3,"相手を思いやろう。"],
+ ["勉強運",4,"復習が成果につながる。"],
+ ["金運",3,"無駄遣いに注意。"],
+ ["健康運",4,"休息を忘れずに。"],
+ ["旅行運",3,"準備をしっかり。"]
+ ]
+},
+{
+ name:"吉",weight:25,score:3,
+ poem:"青空に 心晴れやか 道ひらく",
+ advice:"いつもの自分らしさを大切に。周囲への感謝を忘れずに。",
+ items:[
+ ["総合運",3,"穏やかに過ごせそう。"],
+ ["恋愛運",4,"会話を楽しんで。"],
+ ["勉強運",3,"基本を大切に。"],
+ ["金運",3,"堅実さが吉。"],
+ ["健康運",4,"体調管理を意識。"],
+ ["旅行運",3,"近場のお出かけが吉。"]
+ ]
+},
+{
+ name:"末吉",weight:18,score:2,
+ poem:"冬越えて 芽吹く若葉に 春を待つ",
+ advice:"今は結果を急がずに。これから運気が開けていきます。",
+ items:[
+ ["総合運",2,"ゆっくり上昇中。"],
+ ["恋愛運",3,"焦らず関係を深めよう。"],
+ ["勉強運",3,"継続が力になる。"],
+ ["金運",2,"出費を見直そう。"],
+ ["健康運",3,"睡眠を大切に。"],
+ ["旅行運",2,"予定の確認を忘れずに。"]
+ ]
+},
+{
+ name:"凶",weight:12,score:1,
+ poem:"雨の日も やがて晴れゆく 空を待つ",
+ advice:"無理をせず、慎重に行動しましょう。休むことも大切な一歩です。",
+ items:[
+ ["総合運",1,"慎重な判断を。"],
+ ["恋愛運",2,"相手の気持ちを尊重。"],
+ ["勉強運",2,"基礎から見直そう。"],
+ ["金運",1,"大きな買い物は慎重に。"],
+ ["健康運",2,"無理をしないで。"],
+ ["旅行運",1,"計画を再確認しよう。"]
+ ]
+},
+{
+ name:"大凶",weight:5,score:0,
+ poem:"夜明け前 静かな時を 大切に",
+ advice:"悪い結果にとらわれないで。今日を丁寧に過ごすことが未来につながります。",
+ items:[
+ ["総合運",1,"落ち着いて行動しよう。"],
+ ["恋愛運",1,"自分を大切に。"],
+ ["勉強運",2,"少しずつ進めよう。"],
+ ["金運",1,"節約を意識しよう。"],
+ ["健康運",1,"しっかり休もう。"],
+ ["旅行運",1,"安全第一で。"]
+ ]
+}
+];
+
+let currentResult=null;
+let history=JSON.parse(localStorage.getItem("omikujiHistory")||"[]");
+
+document.getElementById("today").textContent =
+new Date().toLocaleDateString("ja-JP",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
+
+function showPanel(id,button) {
+ document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ button.classList.add("active");
+ if(id==="history") renderHistory();
+}
+
+function draw() {
+ const btn=document.getElementById("drawBtn");
+ const box=document.getElementById("box");
+ btn.disabled=true;
+ btn.textContent="運勢を占っています...";
+ box.classList.remove("shake");
+ void box.offsetWidth;
+ box.classList.add("shake");
+ document.getElementById("resultArea").classList.add("hidden");
+
+ setTimeout(()=>{
+   const total=fortunes.reduce((s,f)=>s+f.weight,0);
+   let n=Math.random()*total;
+   let selected=fortunes.find(f=>(n-=f.weight)<0);
+   currentResult=selected;
+   displayResult(selected);
+   const record={
+     name:selected.name,
+     date:new Date().toLocaleString("ja-JP"),
+     items:selected.items,
+     poem:selected.poem
+   };
+   history.unshift(record);
+   history=history.slice(0,50);
+   localStorage.setItem("omikujiHistory",JSON.stringify(history));
+   btn.disabled=false;
+   btn.textContent="おみくじを引く";
+ },850);
+}
+
+function displayResult(f) {
+ document.getElementById("fortuneName").textContent=f.name;
+ document.getElementById("overall").textContent="総合運："+ "★".repeat(f.score)+"☆".repeat(5-f.score);
+ document.getElementById("poem").textContent=f.poem;
+ document.getElementById("advice").textContent="【神様からの助言】"+f.advice;
+ document.getElementById("details").innerHTML=f.items.map(item=>`
+ <div class="detail">
+ <b>${item[0]}</b>
+ <div class="stars">${"★".repeat(item[1])}${"☆".repeat(5-item[1])}</div>
+ <p>${item[2]}</p>
+ </div>`).join("");
+ document.getElementById("resultArea").classList.remove("hidden");
+ document.getElementById("resultCard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function renderHistory() {
+ const list=document.getElementById("historyList");
+ if(history.length===0) {
+ list.innerHTML='<div class="empty">まだおみくじを引いていません。</div>';
+ return;
+ }
+ list.innerHTML=history.map((h,i)=>`
+ <div class="history-item">
+ <div>
+ <small>${h.date}</small><br>
+ <strong>${h.name}</strong>
+ </div>
+ <button class="secondary" onclick="showPast(${i})">詳細を見る</button>
+ </div>`).join("");
+}
+
+function showPast(i) {
+ const h=history[i];
+ currentResult=h;
+ displayResult(h);
+ document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+ document.getElementById("home").classList.add("active");
+ document.querySelectorAll("nav button").forEach((b,j)=>b.classList.toggle("active",j===0));
+}
+
+function clearHistory() {
+ if(!confirm("おみくじ履歴をすべて消去しますか？"))return;
+ history=[];
+ localStorage.removeItem("omikujiHistory");
+ renderHistory();
+}
+
+async function shareResult() {
+ if(!currentResult)return;
+ const text=`⛩ 開運神社のおみくじ ⛩\n今日の運勢は【${currentResult.name}】！\n${currentResult.poem}\n${currentResult.advice}`;
+ if(navigator.share) {
+  try {await navigator.share({title:"今日のおみくじ",text:text});}catch(e){}
+ } else {
+  await copyText(text);
+ }
+}
+
+function createEma() {
+ const name=document.getElementById("emaName").value.trim();
+ const wish=document.getElementById("wish").value.trim();
+ if(!wish) {alert("願い事を入力してください。");return;}
+ document.getElementById("emaText").textContent=wish;
+ document.getElementById("emaAuthor").textContent="奉納者："+(name||"匿名");
+ document.getElementById("emaResult").classList.remove("hidden");
+ document.getElementById("emaResult").scrollIntoView({behavior:"smooth"});
+}
+
+async function shareEma() {
+ const text=`⛩ 開運神社 絵馬 ⛩\n願い事：${document.getElementById("emaText").textContent}\n${document.getElementById("emaAuthor").textContent}`;
+ if(navigator.share) {
+  try {await navigator.share({title:"願い事の絵馬",text:text});}catch(e){}
+ } else {
+  await copyText(text);
+ }
+}
+
+async function copyText(text) {
+ try {
+  await navigator.clipboard.writeText(text);
+  alert("文章をコピーしました！");
+ } catch(e) {
+  alert("共有機能を利用できませんでした。");
+ }
+}
+</script>
+</body>
+</html>
